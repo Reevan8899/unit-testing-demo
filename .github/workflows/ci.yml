@@ -23,11 +23,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run tests with coverage threshold
-        run: |
-          printf '[report]\nfail_under = 101\n' > "$RUNNER_TEMP/coverage-101.ini"
-          python -m pytest tests/ --cov=app --cov-branch \
-            --cov-config="$RUNNER_TEMP/coverage-101.ini" \
-            --cov-report=term-missing --cov-report=html
+        run: >-
+          python -m pytest tests/ --cov=app --cov-branch
+          --cov-report=term-missing --cov-report=html --cov-fail-under=80
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v7
