@@ -1,5 +1,7 @@
 # Unit Testing & Coverage Demo
 
+[![Python CI with Coverage](https://github.com/Reevan8899/unit-testing-demo/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Reevan8899/unit-testing-demo/actions/workflows/ci.yml)
+
 Модуль расчёта скидок и доставки для практической работы № 13. Тесты на pytest проверяют классы эквивалентности, граничные значения и пары параметров доставки.
 
 ## Расчёт скидки
@@ -19,3 +21,5 @@ python -m pytest tests/ --cov=app --cov-branch --cov-report=term-missing --cov-r
 ```
 
 Таблица покрытия появляется в терминале. Детализацию по строкам и ветвям можно открыть в `htmlcov/index.html`. Команда `python -m app.discounts` выводит скидку для VIP-заказа на 10000. Измерение покрытия исключает этот демонстрационный блок с помощью `# pragma: no cover`.
+
+GitHub Actions запускает тесты при push в `main` и в pull request в эту ветку. Минимальное покрытие составляет 80%. Артефакт `coverage-report` содержит HTML-отчёт, доступный на странице запуска.
